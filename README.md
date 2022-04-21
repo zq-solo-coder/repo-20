@@ -28,11 +28,11 @@ Vue2版本请移步[2.0分支](https://gitee.com/null_639_5368/v-full-page/tree/
 
 ## 安装
 ```
-npm i mv-full-page@next
+npm i mv-full-page
 ```
 或
 ```
-yarn add mv-full-page@next
+yarn add mv-full-page
 ```
 
 ## 全局注册
