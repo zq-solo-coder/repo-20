@@ -15,9 +15,9 @@
 
 
  <p align="center" >
-    <img src="https://img.shields.io/npm/v/mv-full-page/next?style=flat-square" alt="npm version"  style="margin-right:5px;" />
+    <img src="https://img.shields.io/npm/v/mv-full-page?style=flat-square" alt="npm version"  style="margin-right:5px;" />
     <img src="https://img.shields.io/npm/dt/mv-full-page.svg?style=flat-square&color=#4fc08d" alt="downloads" style="margin-right:5px;"   />
-    <img src="https://img.shields.io/jsdelivr/npm/hm/mv-full-page@next?style=flat-square" alt="Jsdelivr Hits" style="margin-right:5px;"  >
+    <img src="https://img.shields.io/jsdelivr/npm/hm/mv-full-page?style=flat-square" alt="Jsdelivr Hits" style="margin-right:5px;"  >
 
   <img src="https://img.shields.io/github/stars/maybeQHL/mv-full-page?style=flat-square&logo=GitHub" alt="star" style="margin-right:5px;"  >
    <img src="https://gitee.com/null_639_5368/v-full-page/badge/star.svg?style=flat-square" alt="star">
