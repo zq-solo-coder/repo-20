@@ -2,6 +2,10 @@ import { CSSProperties } from "vue";
 
 export interface Config {
     /**
+     * 禁用页面滚动
+     */
+    disabled: boolean,
+    /**
      * 定位模式
      */
     position: 'static' | 'relative' | 'absolute' | 'sticky' | 'fixed',

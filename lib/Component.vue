@@ -1,42 +1,24 @@
 <template>
-  <div
-    class="mv-page-container"
-    :style="{
-      position: config.position,
-      width: '100%',
-      height: '100%'
-    }"
-    ref="outContainerRef"
-  >
-    <div
-      class="mv-all-page"
-      ref="allPageRef"
-      :style="{
-        'transition-duration': config.transition.duration,
-        'transition-timing-function': config.transition.timingFun,
-        'transition-delay': config.transition.delay,
-      }"
-    >
+  <div class="mv-page-container" :style="{
+    position: config.position,
+    width: '100%',
+    height: '100%'
+  }" ref="outContainerRef">
+    <div class="mv-all-page" ref="allPageRef" :style="{
+      'transition-duration': config.transition.duration,
+      'transition-timing-function': config.transition.timingFun,
+      'transition-delay': config.transition.delay,
+    }">
       <template v-for="(item, index) in state.pagesArr" :key="index">
-        <div
-          class="page"
-          :class="{ floatLeft: !(config.direction == 'v') }"
-          :style="{
-            height: state.fullHeight + 'px',
-            width: state.fullWidth + 'px',
-            'background-color':
-              config.bgArr[index] && config.bgArr[index].color,
-          }"
-          :ref="`page${item.page}`"
-          :data-num="index + 1"
-        >
-          <img
-            class="page-bg-img"
-            v-if="config.bgArr[index] && config.bgArr[index].image"
-            :src="`${config.bgArr[index].image}`"
-            :style="{ 'object-fit': config.bgConfig.fit }"
-            @load="imgLoad(index + 1)"
-          />
+        <div class="page" :class="{ floatLeft: !(config.direction == 'v') }" :style="{
+          height: state.fullHeight + 'px',
+          width: state.fullWidth + 'px',
+          'background-color':
+            config.bgArr[index] && config.bgArr[index].color,
+        }" :ref="`page${item.page}`" :data-num="index + 1">
+          <img class="page-bg-img" v-if="config.bgArr[index] && config.bgArr[index].image"
+            :src="`${config.bgArr[index].image}`" :style="{ 'object-fit': config.bgConfig.fit }"
+            @load="imgLoad(index + 1)" />
           <template v-if="config.cache">
             <div class="page-box">
               <slot :name="`page${item.page}`" :data="item"></slot>
@@ -50,31 +32,14 @@
         </div>
       </template>
     </div>
-    <div
-      class="mv-pointer-wrapper"
-      v-if="config.poi.pointer"
-      :class="[config.poi.position, config.poi.className]"
-    >
+    <div class="mv-pointer-wrapper" v-if="config.poi.pointer" :class="[config.poi.position, config.poi.className]">
       <ul :class="state.isPc && 'hover'">
-        <li
-          :class="{ active: page == index }"
-          @click.stop="pointerClick(index)"
-          v-for="index in pages"
-          :key="index"
-          @mouseover="pointerMouseover($event, index)"
-        ></li>
+        <li :class="{ active: page == index }" @click.stop="pointerClick(index)" v-for="index in pages" :key="index"
+          @mouseover="pointerMouseover($event, index)"></li>
       </ul>
     </div>
-    <div
-      class="last-arrow iconfont icon-jiantoushang"
-      v-if="config.arrow.last"
-      @click="toPage('last')"
-    ></div>
-    <div
-      class="next-arrow iconfont icon-jiantouxia"
-      v-if="config.arrow.next"
-      @click="toPage('next')"
-    ></div>
+    <div class="last-arrow iconfont icon-jiantoushang" v-if="config.arrow.last" @click="toPage('last')"></div>
+    <div class="next-arrow iconfont icon-jiantouxia" v-if="config.arrow.next" @click="toPage('next')"></div>
   </div>
 </template>
 <script setup lang="ts">
@@ -148,6 +113,10 @@ const allPageRef = ref<any>();
 const outContainerRef = ref();
 const config = computed<Config>(() => {
   const baseConfig = {
+    /**
+     * 禁用页面滚动
+     */
+    disabled: false,
     /**
      * 定位模式
      */
@@ -333,15 +302,13 @@ const removePageListener = () => {
  * 页面切换前验证
  */
 const preCheck = () => {
-
   if (
+    config.value.disabled ||
     state.isRock ||
     (config.value.autoPlay.play && !state.autoPlayFinished)
   ) {
     return false;
   }
-
-
   return true;
 };
 const pcRoll = (e: any) => {
@@ -702,10 +669,12 @@ export default {
 <style scoped lang="scss">
 @import url("./iconfont/iconfont.css");
 @import url("./anime.css");
+
 * {
   margin: 0;
   padding: 0;
 }
+
 .mv-page-container {
   position: fixed;
   top: 0px;
@@ -714,6 +683,7 @@ export default {
   // height: 100%;
   background: #ffffff;
   overflow: hidden;
+
   .mv-all-page {
     width: auto;
     height: auto;
@@ -725,6 +695,7 @@ export default {
     transition-timing-function: ease;
     transition-delay: 0s;
   }
+
   .page {
     z-index: 11;
     background-size: cover;
@@ -732,39 +703,48 @@ export default {
     position: relative;
     background-size: cover;
   }
+
   .page-box {
     position: absolute;
     height: 100%;
     width: 100%;
   }
 }
+
 .floatLeft {
   float: left;
 }
+
 .mv-pointer-wrapper {
   position: fixed;
+
   &.right {
     right: 15px;
     top: 50%;
     transform: translateY(-50%);
+
     li {
       display: block;
       margin: 10px 0px;
     }
   }
+
   &.left {
     left: 15px;
     top: 50%;
     transform: translateY(-50%);
+
     li {
       display: block;
       margin: 10px 0px;
     }
   }
+
   &.top {
     top: 15px;
     left: 50%;
     transform: translateX(-50%);
+
     li {
       display: inline-block;
       margin: 0px 10px;
@@ -775,13 +755,14 @@ export default {
     bottom: 15px;
     left: 50%;
     transform: translateX(-50%);
+
     li {
       display: inline-block;
       margin: 0px 10px;
     }
   }
 
-  ul > li {
+  ul>li {
     display: inline-block;
     width: 15px;
     height: 12px;
@@ -791,18 +772,22 @@ export default {
     overflow: hidden;
     cursor: pointer;
     transition: height 0.3s;
+
     &.active {
       height: 30px;
       background-color: #fff;
     }
   }
 }
+
 .hover li:hover {
   background-color: #6bd1f3;
 }
+
 .transition-clear {
   transition: none !important;
 }
+
 .last-arrow,
 .next-arrow {
   opacity: 0.8;
@@ -810,6 +795,7 @@ export default {
   font-size: 50px;
   color: #fff;
 }
+
 .last-arrow {
   z-index: 99;
   position: absolute;

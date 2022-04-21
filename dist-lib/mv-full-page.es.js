@@ -1260,6 +1260,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
     const outContainerRef = ref();
     const config = computed(() => {
       const baseConfig = {
+        disabled: false,
         position: "fixed",
         width: "100%",
         height: "100%",
@@ -1361,7 +1362,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       }
     };
     const preCheck = () => {
-      if (state.isRock || config.value.autoPlay.play && !state.autoPlayFinished) {
+      if (config.value.disabled || state.isRock || config.value.autoPlay.play && !state.autoPlayFinished) {
         return false;
       }
       return true;

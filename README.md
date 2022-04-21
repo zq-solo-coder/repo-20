@@ -125,6 +125,10 @@ export default defineComponent({
 ```
 {
     /**
+     * 禁用滚动
+     */
+    disabled: false,
+    /**
      * 定位模式
      */
     position: "fixed",

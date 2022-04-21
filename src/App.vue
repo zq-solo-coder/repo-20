@@ -1,13 +1,7 @@
 <template>
   <div class="home">
-    <mv-full-page
-      ref="myFullPage"
-      :pages="pages"
-      v-model:page="page"
-      :config="config"
-      @rollEnd="onRollEnd"
-      @pointerMouseover="pointerMouseover"
-    >
+    <mv-full-page ref="myFullPage" :pages="pages" v-model:page="page" :config="config" @rollEnd="onRollEnd"
+      @pointerMouseover="pointerMouseover">
       <!-- 动态插槽 -->
       <!-- <template v-slot:[dynamicSlotName+page] v-for="page in pages">
         <div :class="`page${page}`" :key="page">
@@ -34,15 +28,12 @@
           <m-panel title="自动播放">
             时间间隔：
             <input type="text" v-model="config.autoPlay.interval" />
-            <button
-              class="btn btn-s1"
-              @click="
-                () => {
-                  config.loop = true;
-                  config.autoPlay.play = true;
-                }
-              "
-            >开启自动且循环播放</button>
+            <button class="btn btn-s1" @click="
+              () => {
+                config.loop = true;
+                config.autoPlay.play = true;
+              }
+            ">开启自动且循环播放</button>
           </m-panel>
 
           <m-panel title="移动端局部列表滚动demo">
@@ -87,6 +78,7 @@ export default defineComponent({
       tempPage: 1,
       page: 1,
       config: {
+        disabled: false,
         direction: "v",
         cache: true,
         bgArr: [
@@ -160,32 +152,39 @@ export default defineComponent({
   margin: 0;
   padding: 0;
 }
+
 .home {
   text-align: center;
   color: #ffffff;
   line-height: 30px;
+
   a {
     color: #ffffff;
   }
+
   position: relative;
   height: 300px;
 }
+
 .block {
   height: 300px;
   width: 200px;
   background: #ff715e;
 }
+
 .page2 {
   // position: absolute;
   width: 100%;
   height: 100%;
 }
+
 .img-test {
   background: url("~@/assets/logo.png") no-repeat;
   width: 300px;
   height: 300px;
   background-size: cover;
 }
+
 .sub_scroll-test-box {
   margin: 0px auto;
   height: 30vw;
@@ -196,6 +195,7 @@ export default defineComponent({
   overflow-y: auto;
   overflow-x: hidden;
 }
+
 .color-red {
   color: aquamarine;
 }
@@ -204,6 +204,7 @@ export default defineComponent({
 input[type="text"] {
   height: 30px;
 }
+
 .btn {
   vertical-align: top;
   margin: 10px 15px;
@@ -218,15 +219,15 @@ input[type="text"] {
   cursor: pointer;
   border: none;
 }
+
 .btn-s1 {
   transition: 0.5s;
   background-size: 200% auto;
-  background-image: linear-gradient(
-    to right,
-    #84fab0 0%,
-    #8fd3f4 51%,
-    #84fab0 100%
-  );
+  background-image: linear-gradient(to right,
+      #84fab0 0%,
+      #8fd3f4 51%,
+      #84fab0 100%);
+
   &:hover {
     background-position: right center;
   }
