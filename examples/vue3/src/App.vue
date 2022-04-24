@@ -16,13 +16,11 @@
 </template>
 <script lang="ts">
 import { defineComponent, reactive, toRefs } from "vue";
-import MPanel from "../../../src/components/MPanel.vue";
 // 本地测试组件，实际使用npm i mv-full-page@next 安装后导入
 import MvFullPage from "mv-full-page";
 import "mv-full-page/dist-lib/style.css";
 export default defineComponent({
   components: {
-    MPanel,
     MvFullPage,
   },
   setup() {
