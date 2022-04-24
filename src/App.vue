@@ -1,7 +1,13 @@
 <template>
   <div class="home">
-    <mv-full-page ref="myFullPage" :pages="pages" v-model:page="page" :config="config" @rollEnd="onRollEnd"
-      @pointerMouseover="pointerMouseover">
+    <mv-full-page
+      ref="myFullPage"
+      :pages="pages"
+      v-model:page="page"
+      :config="config"
+      @rollEnd="onRollEnd"
+      @pointerMouseover="pointerMouseover"
+    >
       <!-- 动态插槽 -->
       <!-- <template v-slot:[dynamicSlotName+page] v-for="page in pages">
         <div :class="`page${page}`" :key="page">
@@ -12,10 +18,14 @@
       <template #page1>
         <div class="page1" style="line-height: 30px">
           <h2>mv-full-page</h2>
-          <h3 style="margin-bottom: 10px">一款兼容PC端移动端的Vue全屏滚动组件</h3>
+          <h3 style="margin-bottom: 10px">
+            一款兼容PC端移动端的Vue全屏滚动组件
+          </h3>
 
           <m-panel title="切换方向">
-            <button class="btn btn-s1" @click="switchDire">切换滑动方向(默认垂直方向)</button>
+            <button class="btn btn-s1" @click="switchDire">
+              切换滑动方向(默认垂直方向)
+            </button>
           </m-panel>
 
           <m-panel title="手动切换到具体页码">
@@ -28,12 +38,17 @@
           <m-panel title="自动播放">
             时间间隔：
             <input type="text" v-model="config.autoPlay.interval" />
-            <button class="btn btn-s1" @click="
-              () => {
-                config.loop = true;
-                config.autoPlay.play = true;
-              }
-            ">开启自动且循环播放</button>
+            <button
+              class="btn btn-s1"
+              @click="
+                () => {
+                  config.loop = true;
+                  config.autoPlay.play = true;
+                }
+              "
+            >
+              开启自动且循环播放
+            </button>
           </m-panel>
 
           <m-panel title="移动端局部列表滚动demo">
@@ -64,7 +79,7 @@ import MPanel from "./components/MPanel.vue";
 // 本地测试组件，实际使用npm i mv-full-page@next 安装后导入
 import MvFullPage from "../lib";
 // 实际使用直接用 上面 MvFullPage 就可以了
-import { default as MvFullPageRef } from '../types/index'
+import { default as MvFullPageRef } from "../types/index";
 
 export default defineComponent({
   components: {
@@ -141,7 +156,7 @@ export default defineComponent({
       onRollEnd,
       toPage,
       switchDire,
-      myFullPage
+      myFullPage,
     };
   },
 });
@@ -223,10 +238,12 @@ input[type="text"] {
 .btn-s1 {
   transition: 0.5s;
   background-size: 200% auto;
-  background-image: linear-gradient(to right,
-      #84fab0 0%,
-      #8fd3f4 51%,
-      #84fab0 100%);
+  background-image: linear-gradient(
+    to right,
+    #84fab0 0%,
+    #8fd3f4 51%,
+    #84fab0 100%
+  );
 
   &:hover {
     background-position: right center;

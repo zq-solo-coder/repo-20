@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       vue(),
     ]
-  }
+  };
   if (mode == 'lib') {
     const config = {
       build: {
@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => {
 
   } else {
     const config = {
-      base: '/v-full-page/'
+      base: '/v-full-page/',
     }
     return Object.assign(baseConfig, config);;
   }

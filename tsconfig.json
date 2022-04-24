@@ -37,7 +37,7 @@
         "lib/**/*.ts",
         "lib/**/*.d.ts",
         "lib/**/*.tsx",
-        "lib/**/*.vue", "types/type.d.ts",
+        "lib/**/*.vue", "types/type.d.ts", "vite.config.ts",
     ],
     "exclude": [
         "node_modules",
