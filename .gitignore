@@ -4,3 +4,5 @@ node_modules
 dist-lib
 dist-ssr
 *.local
+dist-lib
+lib-dist
