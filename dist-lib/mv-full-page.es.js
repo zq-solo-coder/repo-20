@@ -1694,7 +1694,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
     };
   }
 }));
-var MyComponent = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-5e88b1b5"]]);
+var MyComponent = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-5e88b1b5"], ["__file", "F:/maybe/gitee/mv-full-page/lib/Component.vue"]]);
 MyComponent.install = (app, options) => {
   app.component(MyComponent.name, MyComponent);
 };
