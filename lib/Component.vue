@@ -100,7 +100,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['pointerMouseover', 'update:page', 'rollEnd']);
+const emit = defineEmits(['pointerMouseover', 'update:page', 'rollEnd', 'loaded']);
 
 const state = reactive({
   pagesArr: [] as any[],
@@ -571,6 +571,8 @@ const imgLoad = (page: number) => {
   if (loadedImgCount == props.pages && config.value.autoPlay.play) {
     console.log(`全部背景图片初始化完成`)
     state.allImgLoaded = true
+
+    emit('loaded')
     setTimeout(() => {
       // 初始化自动播放
       startAutoPlay();

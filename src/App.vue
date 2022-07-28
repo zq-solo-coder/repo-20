@@ -2,7 +2,7 @@
   <div class="home">
     <!-- 如果配置需要异步获取建议大家用v-if 来判断是否开始渲染组件,自己可以根据情况做一个loading 或者文本提示进行等待组件渲染 -->
     <mv-full-page v-if="isInit" ref="myFullPage" :pages="pages" v-model:page="page" :config="config"
-      @rollEnd="onRollEnd" @pointerMouseover="pointerMouseover">
+      @rollEnd="onRollEnd" @pointerMouseover="pointerMouseover" @loaded="onLoaded">
       <!-- <template #loading>
         <div style="text-align:center;color:#000;">加载中....</div>
       </template> -->
@@ -119,7 +119,7 @@ export default defineComponent({
           }
         ],
         //  循环播放
-        loop: false,
+        loop: true,
         // 自动轮播
         autoPlay: {
           play: false,
@@ -155,6 +155,10 @@ export default defineComponent({
         : (state.config.direction = "v");
     };
 
+    const onLoaded = () => {
+      // 所有资源已经加载完毕
+
+    }
     onMounted(() => {
       setTimeout(() => {
         state.config.bgArr = [
@@ -182,6 +186,7 @@ export default defineComponent({
       toPage,
       switchDire,
       myFullPage,
+      onLoaded
     };
   },
 });
