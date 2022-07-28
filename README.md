@@ -63,13 +63,6 @@ export default defineComponent({
 
 [跳转](./src/App.vue)
 
-### 定制loading
-```
-<mv-full-page>
-    <template #loading>
-        <div style="text-align:center;color:#000;">加载中....</div>
-      </template>
-</mv-full-page>
 ```
 ### 动态插槽
 ```
