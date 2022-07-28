@@ -63,7 +63,7 @@ export default defineComponent({
 
 [跳转](./src/App.vue)
 
-```
+
 ### 动态插槽
 ```
    <mv-full-page   
