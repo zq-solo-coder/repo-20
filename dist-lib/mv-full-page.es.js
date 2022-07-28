@@ -17,7 +17,7 @@ var __spreadValues = (a, b) => {
   return a;
 };
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
-import { defineComponent, reactive, ref, computed, watch, nextTick, onMounted, onBeforeUnmount, openBlock, createElementBlock, normalizeStyle, unref, createElementVNode, Fragment, renderList, normalizeClass, createCommentVNode, renderSlot, withDirectives, vShow, withModifiers } from "vue";
+import { defineComponent, reactive, ref, computed, watch, nextTick, onMounted, onBeforeUnmount, openBlock, createElementBlock, normalizeStyle, unref, createCommentVNode, withDirectives, createElementVNode, Fragment, renderList, normalizeClass, renderSlot, vShow, withModifiers } from "vue";
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 function isObject$a(value) {
   var type = typeof value;
@@ -1254,7 +1254,8 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       playInterval: null,
       isForward: true,
       isInitPage: false,
-      autoPlayFinished: false
+      autoPlayFinished: false,
+      allImgLoaded: false
     });
     const allPageRef = ref();
     const outContainerRef = ref();
@@ -1481,6 +1482,9 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
           targetPage = props.page - 1;
           delayPage = props.page == 1 && props.pages;
         }
+        if (!config.value.loop && (!forward && props.page == 1 || forward && props.page == props.pages)) {
+          return false;
+        }
         if (delayPage) {
           movePage(targetPage, quiet, delayPage);
           emit("update:page", delayPage);
@@ -1507,6 +1511,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
         const pageLastClone = pageLast.cloneNode(true);
         container.append(pageFirstClone);
         container.prepend(pageLastClone);
+        console.log(container.firstChild, container.lastChild);
       }
     };
     const init = () => {
@@ -1517,6 +1522,8 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       } else {
         console.log("\u5F53\u524Dmv-full-page\u8FD0\u884C\u73AF\u5883\u4E3A: PC\u7AEF");
       }
+      initPage();
+      initPages();
       initPageWH();
       initPageListener();
       window.addEventListener("resize", resizeWin);
@@ -1529,24 +1536,28 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       loadedImgCount += 1;
       if (loadedImgCount == props.pages && config.value.autoPlay.play) {
         console.log(`\u5168\u90E8\u80CC\u666F\u56FE\u7247\u521D\u59CB\u5316\u5B8C\u6210`);
+        state.allImgLoaded = true;
         setTimeout(() => {
           startAutoPlay();
         }, config.value.autoPlay.interval);
       }
     };
-    watch(() => props.page, (val) => {
+    const initPage = () => {
       nextTick(() => {
         if (!state.isInitPage) {
-          const offset = -(val * state.fullHeight);
+          const offset = -(props.page * state.fullHeight);
           movePageByOffset(offset, true);
           state.isInitPage = true;
           return;
         }
       });
+    };
+    watch(() => props.page, (val) => {
+      initPage();
     }, {
-      immediate: true
+      immediate: false
     });
-    watch(() => props.pages, (val) => {
+    const initPages = () => {
       if (!props.pages || props.pages <= 0) {
         return;
       }
@@ -1567,12 +1578,15 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       }
       nextTick(() => {
         nextTick(() => {
-          initLoop();
           initContainer();
+          initLoop();
         });
       });
+    };
+    watch(() => props.pages, (val) => {
+      initPages();
     }, {
-      immediate: true
+      immediate: false
     });
     watch(() => config.value.direction, (val) => {
       nextTick(() => {
@@ -1590,7 +1604,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
         }
       });
     }, {
-      immediate: true
+      immediate: false
     });
     watch(() => config.value.autoPlay.play, (val) => {
       if (val) {
@@ -1600,6 +1614,15 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       }
     }, {
       immediate: false
+    });
+    watch(() => {
+      var _a;
+      return (_a = props.config) == null ? void 0 : _a.bgArr;
+    }, (bgArr2) => {
+    });
+    const bgArr = computed(() => {
+      var _a;
+      return ((_a = props.config) == null ? void 0 : _a.bgArr) || [];
     });
     expose({
       goPage
@@ -1623,7 +1646,8 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
         ref_key: "outContainerRef",
         ref: outContainerRef
       }, [
-        createElementVNode("div", {
+        createCommentVNode(' <div v-if="loading" class="loading-wrap">\r\n      <slot v-if="$slots.loading" name="loading"></slot>\r\n      <loading v-else></loading>\r\n    </div> '),
+        withDirectives(createElementVNode("div", {
           class: "mv-all-page",
           ref_key: "allPageRef",
           ref: allPageRef,
@@ -1646,13 +1670,14 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
               ref: `page${item.page}`,
               "data-num": index + 1
             }, [
-              unref(config).bgArr[index] && unref(config).bgArr[index].image ? (openBlock(), createElementBlock("img", {
+              unref(bgArr)[index] ? (openBlock(), createElementBlock("img", {
                 key: 0,
                 class: "page-bg-img",
-                src: `${unref(config).bgArr[index].image}`,
-                style: normalizeStyle({ "object-fit": unref(config).bgConfig.fit }),
+                src: unref(bgArr)[index].image,
+                style: normalizeStyle({ "object-fit": unref(config).bgConfig.fit || "cover" }),
                 onLoad: ($event) => imgLoad()
               }, null, 44, _hoisted_2)) : createCommentVNode("v-if", true),
+              createCommentVNode(' <div class="page-bg-img"\r\n            :style="{ \'background-image\': `url(${config.bgArr[index] && config.bgArr[index].image})` }"></div> '),
               unref(config).cache ? (openBlock(), createElementBlock("div", _hoisted_3, [
                 renderSlot(_ctx.$slots, `page${item.page}`, { data: item }, void 0, true)
               ])) : withDirectives((openBlock(), createElementBlock("div", _hoisted_4, [
@@ -1662,8 +1687,10 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
               ])
             ], 14, _hoisted_1);
           }), 128))
-        ], 4),
-        unref(config).poi.pointer ? (openBlock(), createElementBlock("div", {
+        ], 4), [
+          [vShow, !_ctx.loading]
+        ]),
+        unref(config).poi.pointer ? withDirectives((openBlock(), createElementBlock("div", {
           key: 0,
           class: normalizeClass(["mv-pointer-wrapper", [unref(config).poi.position, unref(config).poi.className]])
         }, [
@@ -1679,22 +1706,28 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
               }, null, 42, _hoisted_5);
             }), 128))
           ], 2)
-        ], 2)) : createCommentVNode("v-if", true),
-        unref(config).arrow.last ? (openBlock(), createElementBlock("div", {
+        ], 2)), [
+          [vShow, !_ctx.loading]
+        ]) : createCommentVNode("v-if", true),
+        unref(config).arrow.last ? withDirectives((openBlock(), createElementBlock("div", {
           key: 1,
           class: "last-arrow iconfont icon-jiantoushang",
           onClick: _cache[0] || (_cache[0] = ($event) => toPage("last"))
-        })) : createCommentVNode("v-if", true),
-        unref(config).arrow.next ? (openBlock(), createElementBlock("div", {
+        }, null, 512)), [
+          [vShow, !_ctx.loading]
+        ]) : createCommentVNode("v-if", true),
+        unref(config).arrow.next ? withDirectives((openBlock(), createElementBlock("div", {
           key: 2,
           class: "next-arrow iconfont icon-jiantouxia",
           onClick: _cache[1] || (_cache[1] = ($event) => toPage("next"))
-        })) : createCommentVNode("v-if", true)
+        }, null, 512)), [
+          [vShow, !_ctx.loading]
+        ]) : createCommentVNode("v-if", true)
       ], 4);
     };
   }
 }));
-var MyComponent = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-5e88b1b5"], ["__file", "F:/maybe/gitee/mv-full-page/lib/Component.vue"]]);
+var MyComponent = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-5e88b1b5"]]);
 MyComponent.install = (app, options) => {
   app.component(MyComponent.name, MyComponent);
 };
