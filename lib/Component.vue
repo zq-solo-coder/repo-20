@@ -4,11 +4,16 @@
     width: '100%',
     height: '100%'
   }" ref="outContainerRef">
-    <div class="mv-all-page" ref="allPageRef" :style="{
+    <!-- <div v-if="loading" class="loading-wrap">
+      <slot v-if="$slots.loading" name="loading"></slot>
+      <loading v-else></loading>
+    </div> -->
+    <div v-show="!loading" class="mv-all-page" ref="allPageRef" :style="{
       'transition-duration': config.transition.duration,
       'transition-timing-function': config.transition.timingFun,
       'transition-delay': config.transition.delay,
     }">
+
       <template v-for="(item, index) in state.pagesArr" :key="index">
         <div class="page" :class="{ floatLeft: !(config.direction == 'v') }" :style="{
           height: state.fullHeight + 'px',
@@ -16,15 +21,18 @@
           'background-color':
             config.bgArr[index] && config.bgArr[index].color,
         }" :ref="`page${item.page}`" :data-num="index + 1">
-          <img class="page-bg-img" v-if="config.bgArr[index] && config.bgArr[index].image"
-            :src="`${config.bgArr[index].image}`" :style="{ 'object-fit': config.bgConfig.fit }"
-            @load="imgLoad(index + 1)" />
+          <img class="page-bg-img" v-if="bgArr[index]" :src="bgArr[index].image"
+            :style="{ 'object-fit': config.bgConfig.fit || 'cover' }" @load="imgLoad(index + 1)" />
+          <!-- <div class="page-bg-img"
+            :style="{ 'background-image': `url(${config.bgArr[index] && config.bgArr[index].image})` }"></div> -->
+
           <template v-if="config.cache">
             <div class="page-box">
               <slot :name="`page${item.page}`" :data="item"></slot>
             </div>
           </template>
           <template v-else>
+
             <div class="page-box" v-show="page == item.page">
               <slot :name="`page${item.page}`" :data="item"></slot>
             </div>
@@ -32,14 +40,18 @@
         </div>
       </template>
     </div>
-    <div class="mv-pointer-wrapper" v-if="config.poi.pointer" :class="[config.poi.position, config.poi.className]">
+    <div v-show="!loading" class="mv-pointer-wrapper" v-if="config.poi.pointer"
+      :class="[config.poi.position, config.poi.className]">
       <ul :class="state.isPc && 'hover'">
         <li :class="{ active: page == index }" @click.stop="pointerClick(index)" v-for="index in pages" :key="index"
           @mouseover="pointerMouseover($event, index)"></li>
       </ul>
     </div>
-    <div class="last-arrow iconfont icon-jiantoushang" v-if="config.arrow.last" @click="toPage('last')"></div>
-    <div class="next-arrow iconfont icon-jiantouxia" v-if="config.arrow.next" @click="toPage('next')"></div>
+    <div v-show="!loading" class="last-arrow iconfont icon-jiantoushang" v-if="config.arrow.last"
+      @click="toPage('last')"></div>
+    <div v-show="!loading" class="next-arrow iconfont icon-jiantouxia" v-if="config.arrow.next" @click="toPage('next')">
+    </div>
+
   </div>
 </template>
 <script setup lang="ts">
@@ -57,11 +69,15 @@ import {
 import throttle from "lodash/throttle";
 import merge from "lodash/merge";
 import { Config } from "../types/type";
-import { addEvent, eventPath, isFireFox, isMoile, removeEvent } from "./utils";
+import { addEvent, convertImgToBase64, eventPath, isFireFox, isMoile, removeEvent } from "./utils";
 import inobounce from "./libs/inobounce";
-
+import Loading from './Loading.vue'
 
 const props = defineProps({
+  /**
+   * 加载中
+   */
+  // loading: Boolean,
   /**
     * 页面总数
     */
@@ -107,6 +123,7 @@ const state = reactive({
   isForward: true,
   isInitPage: false, // 已经初始化页面
   autoPlayFinished: false, // 自动播放完成（非loop模式轮播一次）
+  allImgLoaded: false, // 所有图片是否加载完成
 });
 
 const allPageRef = ref<any>();
@@ -465,6 +482,7 @@ const movePage = (page: number, quiet?: boolean, delayPage?: number) => {
  * @author   maybe
  */
 const switchPage = (forward = true, quiet = false) => {
+
   if (allPageRef.value) {
     let targetPage;
     let delayPage;
@@ -475,6 +493,13 @@ const switchPage = (forward = true, quiet = false) => {
       targetPage = props.page - 1;
       delayPage = props.page == 1 && props.pages;
     }
+
+    // 判断是否循环滚动,如果非循环滚动且满足条件直接终止
+    if (!config.value.loop && ((!forward && props.page == 1) || (forward && props.page == props.pages))) {
+      return false;
+    }
+
+
     if (delayPage) {
       movePage(targetPage, quiet, delayPage);
       emit("update:page", delayPage);
@@ -510,7 +535,7 @@ const initLoop = () => {
 
     container.append(pageFirstClone);
     container.prepend(pageLastClone);
-    // console.log(container.firstChild, container.lastChild);
+    console.log(container.firstChild, container.lastChild);
   }
 };
 const init = () => {
@@ -523,13 +548,17 @@ const init = () => {
     console.log("当前mv-full-page运行环境为: PC端");
   }
 
+  // 页码初始化
+  initPage();
+  // 页数初始化
+  initPages();
+
   // 初始化页面宽高
   initPageWH();
   // 初始化页面滑动事件
   initPageListener();
   // 响应窗口大小
   window.addEventListener("resize", resizeWin);
-
 };
 
 const goPage = (page: number, quiet?: boolean) => {
@@ -541,6 +570,7 @@ const imgLoad = (page: number) => {
   loadedImgCount += 1;
   if (loadedImgCount == props.pages && config.value.autoPlay.play) {
     console.log(`全部背景图片初始化完成`)
+    state.allImgLoaded = true
     setTimeout(() => {
       // 初始化自动播放
       startAutoPlay();
@@ -548,69 +578,95 @@ const imgLoad = (page: number) => {
   }
 }
 
+const getCacheImage = (imgUrl: string) => {
+  let cimg;
+  convertImgToBase64(imgUrl, function (base64Img: any) {
+    //转化后的base64
+    cimg = window.sessionStorage.getItem(imgUrl)
+    if (!cimg) {
+      window.sessionStorage.setItem(imgUrl, base64Img)
+      cimg = base64Img;
+    }
+  });
+  return cimg;
+}
+
+const initPage = () => {
+  nextTick(() => {
+    // 初始化页面
+    if (!state.isInitPage) {
+      // movePage(val, true);
+      const offset = -(props.page * state.fullHeight);
+      movePageByOffset(offset, true);
+      state.isInitPage = true;
+      return;
+    }
+  });
+}
 watch(
   () => props.page,
   (val: number) => {
-    nextTick(() => {
-      // 初始化页面
-      if (!state.isInitPage) {
-        // movePage(val, true);
-        const offset = -(val * state.fullHeight);
-        movePageByOffset(offset, true);
-        state.isInitPage = true;
-        return;
-      }
-    });
+
+    // if (props.loading) return;
+    initPage()
+
   },
   {
-    immediate: true,
+    immediate: false,
   }
 );
 
+
+const initPages = () => {
+  // if (props.loading) return;
+
+  if (!props.pages || props.pages <= 0) {
+    return;
+  }
+  state.pagesArr.length = 0;
+  for (let index = 0; index < props.pages; index++) {
+    state.pagesArr.push({
+      page: index + 1
+    });
+  }
+  // 如果当前页码大于1重置位置（避免页面显示错误的过渡动画）
+  if (props.page > 1 && state.isInitPage) {
+    // 页面数改变标识
+    allPageRef.value &&
+      allPageRef.value.classList.add("transition-clear");
+    state.isInitTranslate = true;
+  }
+
+  if (!state.isInitPage) {
+    // 初始化切换页面
+    emit("update:page", props.page);
+  } else {
+    // 初始化切换页面
+    emit("update:page", 1);
+  }
+
+  nextTick(() => {
+    nextTick(() => {
+      // 初始化容器高度
+      initContainer();
+      // 初始化loop
+      initLoop();
+    });
+  });
+}
 watch(
   () => props.pages,
   (val: number) => {
-    if (!props.pages || props.pages <= 0) {
-      return;
-    }
-    state.pagesArr.length = 0;
-    for (let index = 0; index < props.pages; index++) {
-      state.pagesArr.push({
-        page: index + 1
-      });
-    }
-    // 如果当前页码大于1重置位置（避免页面显示错误的过渡动画）
-    if (props.page > 1 && state.isInitPage) {
-      // 页面数改变标识
-      allPageRef.value &&
-        allPageRef.value.classList.add("transition-clear");
-      state.isInitTranslate = true;
-    }
-
-    if (!state.isInitPage) {
-      // 初始化切换页面
-      emit("update:page", props.page);
-    } else {
-      // 初始化切换页面
-      emit("update:page", 1);
-    }
-
-    nextTick(() => {
-      nextTick(() => {
-        // 初始化loop
-        initLoop();
-        // 初始化容器高度
-        initContainer();
-      });
-    });
+    initPages()
   },
   {
-    immediate: true,
+    immediate: false,
   }
 );
 
 watch(() => config.value.direction, (val) => {
   nextTick(() => {
+    // if (props.loading) return;
     const container = allPageRef.value as HTMLElement;
     if (val == 'h') {
       movePageByOffset(-state.fullWidth, true)
@@ -625,7 +681,7 @@ watch(() => config.value.direction, (val) => {
     }
   })
 }, {
-  immediate: true
+  immediate: false,
 })
 
 watch(
@@ -642,10 +698,36 @@ watch(
   }
 );
 
+watch(() => props.config?.bgArr, (bgArr) => {
+
+})
+const bgArr = computed(() => {
+  // state.loading = true;
+  // const arr = [] as any
+  // props.config?.bgArr.forEach(async (item, index) => {
+  //   const it = {
+  //     color: '',
+  //     image: ''
+  //   }
+  //   it.color = item.color
+  //   if (item.image) {
+  //     it.image = await getCacheImage(item.image) as any
+  //   }
+  //   arr.push(it)
+  //   if (props.config?.bgArr && index == props.config?.bgArr.length - 1) {
+  //     state.loading = false;
+  //   }
+  // })
+  // return arr;
+  return props.config?.bgArr || [];
+})
+
 // 向外暴露的方法和变量
 defineExpose({
   goPage
 })
+
+
 
 onMounted(() => {
   init();
@@ -826,5 +908,14 @@ export default {
   width: 100%;
   height: 100%;
   object-fit: "cover";
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+
+}
+
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
 }
 </style>

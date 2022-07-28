@@ -1,19 +1,18 @@
 <template>
   <div class="home">
-    <mv-full-page
-      ref="myFullPage"
-      :pages="pages"
-      v-model:page="page"
-      :config="config"
-      @rollEnd="onRollEnd"
-      @pointerMouseover="pointerMouseover"
-    >
+    <!-- 如果配置需要异步获取建议大家用v-if 来判断是否开始渲染组件,自己可以根据情况做一个loading 或者文本提示进行等待组件渲染 -->
+    <mv-full-page v-if="isInit" ref="myFullPage" :pages="pages" v-model:page="page" :config="config"
+      @rollEnd="onRollEnd" @pointerMouseover="pointerMouseover">
+      <!-- <template #loading>
+        <div style="text-align:center;color:#000;">加载中....</div>
+      </template> -->
+
       <!-- 动态插槽 -->
       <!-- <template v-slot:[dynamicSlotName+page] v-for="page in pages">
         <div :class="`page${page}`" :key="page">
           {{ `页面${page}` }}
         </div>
-      </template>-->
+      </template> -->
       <!-- 静态插槽 -->
       <template #page1>
         <div class="page1" style="line-height: 30px">
@@ -38,15 +37,12 @@
           <m-panel title="自动播放">
             时间间隔：
             <input type="text" v-model="config.autoPlay.interval" />
-            <button
-              class="btn btn-s1"
-              @click="
-                () => {
-                  config.loop = true;
-                  config.autoPlay.play = true;
-                }
-              "
-            >
+            <button class="btn btn-s1" @click="
+              () => {
+                config.loop = true;
+                config.autoPlay.play = true;
+              }
+            ">
               开启自动且循环播放
             </button>
           </m-panel>
@@ -60,7 +56,12 @@
       </template>
 
       <template #page2>
-        <div class="page2">2</div>
+        <div class="page2">
+          2
+          <div>
+            <input type="text" style="width: 80px; height: 80px;" />
+          </div>
+        </div>
       </template>
 
       <template #page3>
@@ -71,15 +72,21 @@
         <div class="page4">4</div>
       </template>
     </mv-full-page>
+    <p v-else style="font-size: 30px;text-align:center;padding: 30px;color: #656565;">加载中...</p>
   </div>
 </template>
 <script lang="ts">
-import { defineComponent, reactive, ref, toRefs } from "vue";
+import { defineComponent, onMounted, reactive, ref, toRefs } from "vue";
 import MPanel from "./components/MPanel.vue";
 // 本地测试组件，实际使用npm i mv-full-page@next 安装后导入
 import MvFullPage from "../lib";
 // 实际使用直接用 上面 MvFullPage 就可以了
 import { default as MvFullPageRef } from "../types/index";
+
+import imageDemo1 from './images/demo1.jpg'
+import imageDemo2 from './images/demo2.jpg'
+import imageDemo3 from './images/demo3.jpg'
+import imageDemo4 from './images/demo4.jpg'
 
 export default defineComponent({
   components: {
@@ -89,6 +96,7 @@ export default defineComponent({
   setup() {
     const state = reactive({
       dynamicSlotName: "page",
+      loading: false,
       pages: 4,
       tempPage: 1,
       page: 1,
@@ -98,31 +106,26 @@ export default defineComponent({
         cache: true,
         bgArr: [
           {
-            image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo1.jpg",
+            image: imageDemo1,
           },
           {
-            image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo2.jpg",
+            image: imageDemo2,
           },
           {
-            image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo3.jpg",
+            image: imageDemo3,
           },
           {
-            image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo4.jpg",
-          },
+            image: imageDemo4,
+          }
         ],
         //  循环播放
-        loop: true,
+        loop: false,
         // 自动轮播
         autoPlay: {
           play: false,
           // 切换间隔
           interval: 1000,
         },
-
         arrow: {
           // 上一页箭头
           last: true,
@@ -132,7 +135,8 @@ export default defineComponent({
         poi: {
           className: "my-poi",
         },
-      } as import("../types/type").Config,
+      } as any,
+      isInit: false
     });
     const myFullPage = ref();
     const pointerMouseover = ({ event, index }: any) => {
@@ -150,6 +154,27 @@ export default defineComponent({
         ? (state.config.direction = "h")
         : (state.config.direction = "v");
     };
+
+    onMounted(() => {
+      setTimeout(() => {
+        state.config.bgArr = [
+          {
+            image: imageDemo1,
+          },
+          {
+            image: imageDemo2,
+          },
+          {
+            image: imageDemo3,
+          },
+          {
+            image: imageDemo4,
+          }
+        ]
+        state.isInit = true;
+      }, 1000);
+    })
+
     return {
       ...toRefs(state),
       pointerMouseover,
@@ -238,12 +263,10 @@ input[type="text"] {
 .btn-s1 {
   transition: 0.5s;
   background-size: 200% auto;
-  background-image: linear-gradient(
-    to right,
-    #84fab0 0%,
-    #8fd3f4 51%,
-    #84fab0 100%
-  );
+  background-image: linear-gradient(to right,
+      #84fab0 0%,
+      #8fd3f4 51%,
+      #84fab0 100%);
 
   &:hover {
     background-position: right center;

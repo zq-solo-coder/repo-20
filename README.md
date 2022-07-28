@@ -63,6 +63,14 @@ export default defineComponent({
 
 [跳转](./src/App.vue)
 
+### 定制loading
+```
+<mv-full-page>
+    <template #loading>
+        <div style="text-align:center;color:#000;">加载中....</div>
+      </template>
+</mv-full-page>
+```
 ### 动态插槽
 ```
    <mv-full-page   
@@ -80,6 +88,18 @@ export default defineComponent({
       </template>
     </mv-full-page>
 ```
+
+### 异步请求配置
+
+```vue
+<!-- 如果配置需要异步获取建议大家用v-if="isInit" 来判断是否开始渲染组件,自己可以根据情况做一个loading 或者文本提示进行等待组件渲染 -->
+    <mv-full-page v-if="isInit" ref="myFullPage" :pages="pages" v-model:page="page" :config="config"
+      @rollEnd="onRollEnd" @pointerMouseover="pointerMouseover">
+    </mv-full-page>
+    <p v-else style="font-size: 30px;text-align:center;padding: 30px;color: #656565;">加载中...</p>
+  
+```
+
 ### Nuxt3
 [示例代码](./examples/nuxt/pages/index.vue)
 ## 演示
@@ -115,11 +135,12 @@ export default defineComponent({
 
 ## Props
 
-| name                 | 类型   | 默认值 | 备注       |
-| -------------------- | ------ | ------ | ---------- |
-| pages                | Number | 1      | 页面总数   |
-| page: `v-model:page` | Number | 1      | 当前页面   |
-| config               | Object | -      | 详情见配置 |
+| name                 | 类型    | 默认值 | 备注       |
+| -------------------- | ------- | ------ | ---------- |
+| pages                | Number  | 1      | 页面总数   |
+| page: `v-model:page` | Number  | 1      | 当前页面   |
+| config               | Object  | -      | 详情见配置 |
+| loading              | Boolean | -      | 加载中     |
 
 ### 配置
 ```
