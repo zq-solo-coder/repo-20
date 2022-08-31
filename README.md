@@ -40,7 +40,7 @@ yarn add mv-full-page
 ``` 
 import { createApp } from 'vue';
 import MvFullPage from 'mv-full-page'
-import 'mv-full-page/dist-lib/style.css'
+import "../node_modules/mv-full-page/dist-lib/style.css"; // 用相对路径引用css 兼容webpack和vite
 
 const app = createApp();
 
@@ -50,7 +50,7 @@ app.use(MvFullPage);
 ```
 import { defineComponent } from "vue";
 import MvFullPage from 'mv-full-page'
-import 'mv-full-page/dist-lib/style.css'
+import "../node_modules/mv-full-page/dist-lib/style.css"; // 用相对路径引用css 兼容webpack和vite
 
 export default defineComponent({
     components:{

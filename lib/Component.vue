@@ -8,7 +8,7 @@
       <slot v-if="$slots.loading" name="loading"></slot>
       <loading v-else></loading>
     </div> -->
-    <div v-show="!loading" class="mv-all-page" ref="allPageRef" :style="{
+    <div class="mv-all-page" ref="allPageRef" :style="{
       'transition-duration': config.transition.duration,
       'transition-timing-function': config.transition.timingFun,
       'transition-delay': config.transition.delay,
@@ -40,16 +40,14 @@
         </div>
       </template>
     </div>
-    <div v-show="!loading" class="mv-pointer-wrapper" v-if="config.poi.pointer"
-      :class="[config.poi.position, config.poi.className]">
+    <div class="mv-pointer-wrapper" v-if="config.poi.pointer" :class="[config.poi.position, config.poi.className]">
       <ul :class="state.isPc && 'hover'">
         <li :class="{ active: page == index }" @click.stop="pointerClick(index)" v-for="index in pages" :key="index"
           @mouseover="pointerMouseover($event, index)"></li>
       </ul>
     </div>
-    <div v-show="!loading" class="last-arrow iconfont icon-jiantoushang" v-if="config.arrow.last"
-      @click="toPage('last')"></div>
-    <div v-show="!loading" class="next-arrow iconfont icon-jiantouxia" v-if="config.arrow.next" @click="toPage('next')">
+    <div class="last-arrow iconfont icon-jiantoushang" v-if="config.arrow.last" @click="toPage('last')"></div>
+    <div class="next-arrow iconfont icon-jiantouxia" v-if="config.arrow.next" @click="toPage('next')">
     </div>
 
   </div>
@@ -314,6 +312,7 @@ const removePageListener = () => {
   } else {
     removeEvent(allPageRef.value, state.wheelEventName, pcRoll);
   }
+
 };
 /**
  * 页面切换前验证
@@ -323,6 +322,7 @@ const preCheck = () => {
     config.value.disabled ||
     state.isRock ||
     (config.value.autoPlay.play && !state.autoPlayFinished)
+    && !state.isAreaScroll
   ) {
     return false;
   }
@@ -538,6 +538,10 @@ const initLoop = () => {
     console.log(container.firstChild, container.lastChild);
   }
 };
+
+
+
+
 const init = () => {
   state.isPc = !isMoile();
   if (!state.isPc) {
@@ -552,7 +556,6 @@ const init = () => {
   initPage();
   // 页数初始化
   initPages();
-
   // 初始化页面宽高
   initPageWH();
   // 初始化页面滑动事件
@@ -724,11 +727,6 @@ const bgArr = computed(() => {
   return props.config?.bgArr || [];
 })
 
-// 向外暴露的方法和变量
-defineExpose({
-  goPage
-})
-
 
 
 onMounted(() => {
@@ -740,6 +738,11 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", resizeWin);
   console.log("销毁页面事件成功");
 });
+
+// 向外暴露的方法和变量
+defineExpose({
+  goPage
+})
 
 
 </script>

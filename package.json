@@ -9,6 +9,7 @@
       "require": "./dist-lib/mv-full-page.umd.js"
     }
   },
+  "style": "dist-lib/style.css",
   "types": "./types/index.d.ts",
   "files": [
     "dist-lib",
