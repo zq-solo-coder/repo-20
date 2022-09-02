@@ -13,7 +13,14 @@
 import { defineComponent, reactive, toRefs } from "vue";
 // 本地测试组件，实际使用npm i mv-full-page@next 安装后导入
 import MvFullPage from "mv-full-page";
+// import MvFullPage from "../../../lib";
 import "../node_modules/mv-full-page/dist-lib/style.css"; // 用相对路径引用css 兼容webpack和vite
+
+import imageDemo1 from './images/demo1.jpg'
+import imageDemo2 from './images/demo2.jpg'
+import imageDemo3 from './images/demo3.jpg'
+import imageDemo4 from './images/demo4.jpg'
+
 export default defineComponent({
   components: {
     MvFullPage,
@@ -29,24 +36,20 @@ export default defineComponent({
         cache: true,
         bgArr: [
           {
-            image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo1.jpg",
+            image: imageDemo1,
           },
           {
-            image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo2.jpg",
+            image: imageDemo2,
           },
           {
-            image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo3.jpg",
+            image: imageDemo3,
           },
           {
-            image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo4.jpg",
-          },
+            image: imageDemo4,
+          }
         ],
         // 自动播放
-        autoPlay: false,
+        autoPlay: true,
         //  循环播放
         loop: false,
         // 切换间隔

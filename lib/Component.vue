@@ -322,7 +322,6 @@ const preCheck = () => {
     config.value.disabled ||
     state.isRock ||
     (config.value.autoPlay.play && !state.autoPlayFinished)
-    && !state.isAreaScroll
   ) {
     return false;
   }

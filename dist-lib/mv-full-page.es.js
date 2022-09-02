@@ -17,7 +17,7 @@ var __spreadValues = (a, b) => {
   return a;
 };
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
-import { defineComponent, reactive, ref, computed, watch, nextTick, onMounted, onBeforeUnmount, openBlock, createElementBlock, normalizeStyle, unref, createCommentVNode, withDirectives, createElementVNode, Fragment, renderList, normalizeClass, renderSlot, vShow, withModifiers } from "vue";
+import { defineComponent, reactive, ref, computed, watch, nextTick, onMounted, onBeforeUnmount, openBlock, createElementBlock, normalizeStyle, unref, createCommentVNode, createElementVNode, Fragment, renderList, normalizeClass, renderSlot, withDirectives, vShow, withModifiers } from "vue";
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 function isObject$a(value) {
   var type = typeof value;
@@ -1231,7 +1231,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       type: Object
     }
   },
-  emits: ["pointerMouseover", "update:page", "rollEnd"],
+  emits: ["pointerMouseover", "update:page", "rollEnd", "loaded"],
   setup(__props, { expose, emit }) {
     const props = __props;
     const state = reactive({
@@ -1537,6 +1537,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       if (loadedImgCount == props.pages && config.value.autoPlay.play) {
         console.log(`\u5168\u90E8\u80CC\u666F\u56FE\u7247\u521D\u59CB\u5316\u5B8C\u6210`);
         state.allImgLoaded = true;
+        emit("loaded");
         setTimeout(() => {
           startAutoPlay();
         }, config.value.autoPlay.interval);
@@ -1624,9 +1625,6 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       var _a;
       return ((_a = props.config) == null ? void 0 : _a.bgArr) || [];
     });
-    expose({
-      goPage
-    });
     onMounted(() => {
       init();
     });
@@ -1634,6 +1632,9 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
       removePageListener();
       window.removeEventListener("resize", resizeWin);
       console.log("\u9500\u6BC1\u9875\u9762\u4E8B\u4EF6\u6210\u529F");
+    });
+    expose({
+      goPage
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
@@ -1647,7 +1648,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
         ref: outContainerRef
       }, [
         createCommentVNode(' <div v-if="loading" class="loading-wrap">\r\n      <slot v-if="$slots.loading" name="loading"></slot>\r\n      <loading v-else></loading>\r\n    </div> '),
-        withDirectives(createElementVNode("div", {
+        createElementVNode("div", {
           class: "mv-all-page",
           ref_key: "allPageRef",
           ref: allPageRef,
@@ -1687,10 +1688,8 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
               ])
             ], 14, _hoisted_1);
           }), 128))
-        ], 4), [
-          [vShow, !_ctx.loading]
-        ]),
-        unref(config).poi.pointer ? withDirectives((openBlock(), createElementBlock("div", {
+        ], 4),
+        unref(config).poi.pointer ? (openBlock(), createElementBlock("div", {
           key: 0,
           class: normalizeClass(["mv-pointer-wrapper", [unref(config).poi.position, unref(config).poi.className]])
         }, [
@@ -1706,23 +1705,17 @@ const _sfc_main = /* @__PURE__ */ defineComponent(__spreadProps(__spreadValues({
               }, null, 42, _hoisted_5);
             }), 128))
           ], 2)
-        ], 2)), [
-          [vShow, !_ctx.loading]
-        ]) : createCommentVNode("v-if", true),
-        unref(config).arrow.last ? withDirectives((openBlock(), createElementBlock("div", {
+        ], 2)) : createCommentVNode("v-if", true),
+        unref(config).arrow.last ? (openBlock(), createElementBlock("div", {
           key: 1,
           class: "last-arrow iconfont icon-jiantoushang",
           onClick: _cache[0] || (_cache[0] = ($event) => toPage("last"))
-        }, null, 512)), [
-          [vShow, !_ctx.loading]
-        ]) : createCommentVNode("v-if", true),
-        unref(config).arrow.next ? withDirectives((openBlock(), createElementBlock("div", {
+        })) : createCommentVNode("v-if", true),
+        unref(config).arrow.next ? (openBlock(), createElementBlock("div", {
           key: 2,
           class: "next-arrow iconfont icon-jiantouxia",
           onClick: _cache[1] || (_cache[1] = ($event) => toPage("next"))
-        }, null, 512)), [
-          [vShow, !_ctx.loading]
-        ]) : createCommentVNode("v-if", true)
+        })) : createCommentVNode("v-if", true)
       ], 4);
     };
   }

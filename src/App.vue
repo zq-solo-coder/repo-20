@@ -101,7 +101,7 @@ export default defineComponent({
       tempPage: 1,
       page: 1,
       config: {
-        disabled: true,
+        disabled: false,
         direction: "v",
         cache: true,
         bgArr: [

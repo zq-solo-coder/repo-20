@@ -1,12 +1,7 @@
 <template>
   <div class="home">
-    <mv-full-page
-      :pages="pages"
-      v-model:page="page"
-      :config="config"
-      @rollEnd="onRollEnd"
-      @pointerMouseover="pointerMouseover"
-    >
+    <mv-full-page :pages="pages" v-model:page="page" :config="config" @rollEnd="onRollEnd"
+      @pointerMouseover="pointerMouseover">
       <template #page1> 1 </template>
       <template #page2> 2 </template>
       <template #page3> 3 </template>
@@ -18,7 +13,7 @@
 import { defineComponent, reactive, toRefs } from "vue";
 // 本地测试组件，实际使用npm i mv-full-page@next 安装后导入
 import MvFullPage from "mv-full-page";
-import "mv-full-page/dist-lib/style.css";
+import "../node_modules/mv-full-page/dist-lib/style.css"; // 用相对路径引用css 兼容webpack和vite
 export default defineComponent({
   components: {
     MvFullPage,
@@ -35,19 +30,19 @@ export default defineComponent({
         bgArr: [
           {
             image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo1.jpg",
+              "https://gss0.baidu.com/-vo3dSag_xI4khGko9WTAnF6hhy/zhidao/pic/item/6a600c338744ebf847adb6a1def9d72a6159a754.jpg",
           },
           {
             image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo2.jpg",
+              "https://gss0.baidu.com/-vo3dSag_xI4khGko9WTAnF6hhy/zhidao/pic/item/6a600c338744ebf847adb6a1def9d72a6159a754.jpg",
           },
           {
             image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo3.jpg",
+              "https://gss0.baidu.com/-vo3dSag_xI4khGko9WTAnF6hhy/zhidao/pic/item/6a600c338744ebf847adb6a1def9d72a6159a754.jpg",
           },
           {
             image:
-              "https://dongman-10014144.cos.ap-shanghai.myqcloud.com/demo4.jpg",
+              "https://gss0.baidu.com/-vo3dSag_xI4khGko9WTAnF6hhy/zhidao/pic/item/6a600c338744ebf847adb6a1def9d72a6159a754.jpg",
           },
         ],
         // 自动播放
@@ -94,32 +89,39 @@ export default defineComponent({
   margin: 0;
   padding: 0;
 }
+
 .home {
   text-align: center;
   color: orange;
   line-height: 30px;
+
   a {
     color: #ffffff;
   }
+
   position: relative;
   height: 300px;
 }
+
 .block {
   height: 300px;
   width: 200px;
   background: #ff715e;
 }
+
 .page2 {
   // position: absolute;
   width: 100%;
   height: 100%;
 }
+
 .img-test {
   background: url("~@/assets/logo.png") no-repeat;
   width: 300px;
   height: 300px;
   background-size: cover;
 }
+
 .sub_scroll-test-box {
   margin: 0px auto;
   height: 30vw;
@@ -130,6 +132,7 @@ export default defineComponent({
   overflow-y: auto;
   overflow-x: hidden;
 }
+
 .color-red {
   color: aquamarine;
 }
@@ -138,6 +141,7 @@ export default defineComponent({
 input[type="text"] {
   height: 30px;
 }
+
 .btn {
   vertical-align: top;
   margin: 10px 15px;
@@ -152,15 +156,15 @@ input[type="text"] {
   cursor: pointer;
   border: none;
 }
+
 .btn-s1 {
   transition: 0.5s;
   background-size: 200% auto;
-  background-image: linear-gradient(
-    to right,
-    #84fab0 0%,
-    #8fd3f4 51%,
-    #84fab0 100%
-  );
+  background-image: linear-gradient(to right,
+      #84fab0 0%,
+      #8fd3f4 51%,
+      #84fab0 100%);
+
   &:hover {
     background-position: right center;
   }
