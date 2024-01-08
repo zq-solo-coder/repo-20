@@ -8,6 +8,7 @@
  也可以在网页底部捐赠给作者一杯咖啡钱,Thanks♪(･ω･)ﾉ。
 
 </p>
+
 <p align="center">
 另外：
 如果你的项目用到了此组件，可以提交你的网址进行展示。
@@ -22,6 +23,9 @@
   <img src="https://img.shields.io/github/stars/maybeQHL/mv-full-page?style=flat-square&logo=GitHub" alt="star" style="margin-right:5px;"  >
    <img src="https://gitee.com/null_639_5368/v-full-page/badge/star.svg?style=flat-square" alt="star">
 </p>
+
+*打个广告，求职 深圳、宜昌（最好宜昌）5年vue，熟悉前后端各种技术体系。*
+
 
 #### 其他版本
 Vue2版本请移步[2.0分支](https://gitee.com/null_639_5368/v-full-page/tree/master/)
