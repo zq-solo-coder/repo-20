@@ -6,3 +6,6 @@ dist-ssr
 *.local
 dist-lib
 lib-dist
+# Build artifacts
+.pnpm-store
+dist
